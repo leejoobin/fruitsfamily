@@ -26,9 +26,11 @@
   .tx.in .tt{opacity:1;transform:none}
   .tx[data-d="1"] .tt{transition-delay:.15s}.tx[data-d="2"] .tt{transition-delay:.3s}
   @media (prefers-reduced-motion:reduce){.tx .tt{opacity:1;transform:none;transition:none}}
+  .framed .bar{display:none}
 </style>
 </head>
 <body>
+  <script>if(window.self!==window.top)document.documentElement.classList.add("framed")</script>
   <nav class="bar"><a href="https://leejoobin.github.io/portfolio/">← Portfolio</a><span>Fruits Family</span></nav>
   <section class="sec cover" id="s-01-cover"><img src="img/01-cover.webp" width="2560" height="1440" alt="Fruits Family — 취향이 모이고, 가치가 이어지는 빈티지 패션 커뮤니티" fetchpriority="high"></section>
   <section class="sec" id="s-02-intro"><img src="img/02-intro.webp" width="2560" height="1440" alt="후르츠패밀리 소개" loading="lazy" decoding="async"><div class="tx" data-d="0" style="left:15.885%;top:56.944%;width:68.229%;height:19.444%"><i class="pt" style="background:url(img/p-intro-p.webp) center/100% 100%"></i><img class="tt" src="img/t-intro-p.webp" alt="" loading="lazy" decoding="async"></div></section>
