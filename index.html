@@ -5,23 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fruits Family — LEE JOOBIN</title>
 <meta name="description" content="기존 패션 플랫폼의 정보구조와 사용성을 개선한 UX·UI 리뉴얼 프로젝트">
+<link rel="preload" as="image" href="img/01-cover.webp">
 <style>
-  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"Pretendard","Inter",system-ui,sans-serif}
-  .bar{position:fixed;left:0;right:0;top:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-sizing:border-box;font-size:13px;z-index:2;background:#000;border-bottom:1px solid #222}
-  .bar a{color:#bdbdbd;text-decoration:none}
-  .bar a:hover{color:#fff}
-  iframe{position:fixed;left:0;top:48px;width:100%;height:calc(100% - 48px);border:0;display:block}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0a0a0a}
+  body{font-family:"Pretendard","Inter",system-ui,sans-serif;color:#fff}
+  .bar{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-size:13px;mix-blend-mode:difference;pointer-events:none}
+  .bar a{color:#fff;text-decoration:none;pointer-events:auto;opacity:.85}
+  .bar a:hover{opacity:1}
+  .bar span{opacity:.85}
+  .sec{position:relative;margin:0;overflow:hidden;line-height:0}
+  .sec img{display:block;width:100%;height:auto}
+  /* 표지: 스크롤하면 살짝 느리게 올라가며 확대가 풀림 */
+  .cover img{transform-origin:50% 40%;will-change:transform}
+  /* 섹션이 화면에 들어오면 살짝 확대된 상태에서 제자리로 (빈틈 없이) */
+  .rv img{transform:scale(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .rv.in img{transform:none}
+  @media (prefers-reduced-motion:reduce){.rv img{transform:none;transition:none}}
 </style>
 </head>
 <body>
-  <div class="bar">
-    <a href="https://leejoobin.github.io/portfolio/">← Portfolio</a>
-    <span>Fruits Family</span>
-    <a href="https://www.figma.com/design/bLwvzujarhbxsr4RxObkEk/Untitled?node-id=2007-172" target="_blank" rel="noopener">Figma에서 열기 ↗</a>
-  </div>
-  <!-- 피그마 프로토타입 임베드: 파일 공유 설정이 '링크가 있는 모든 사람 보기 가능'이어야 보입니다 -->
-  <iframe title="Fruits Family 프로토타입"
-    src="https://embed.figma.com/proto/bLwvzujarhbxsr4RxObkEk/Untitled?node-id=2007-172&starting-point-node-id=2007%3A172&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share"
-    allowfullscreen></iframe>
+  <nav class="bar"><a href="https://leejoobin.github.io/portfolio/">← Portfolio</a><span>Fruits Family</span></nav>
+  <section class="sec cover" id="s-01-cover"><img src="img/01-cover.webp" width="2560" height="1440" alt="Fruits Family — 취향이 모이고, 가치가 이어지는 빈티지 패션 커뮤니티" fetchpriority="high"></section>
+  <section class="sec" id="s-02-intro"><img src="img/02-intro.webp" width="2560" height="1440" alt="후르츠패밀리 소개" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-03-problem"><img src="img/03-problem.webp" width="2560" height="1440" alt="PROBLEM — 현재 후르츠패밀리의 핵심적인 문제" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-04-solution-01"><img src="img/04-solution-01.webp" width="2560" height="1440" alt="01 직관적인 홈 탐색 경험" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-05-solution-02-04"><img src="img/05-solution-02-04.webp" width="2560" height="4111" alt="02~04 상품 탐색, 피드, 추천 피드 개선" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-06-persona"><img src="img/06-persona.webp" width="2560" height="1440" alt="Persona" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-07-font-colors"><img src="img/07-font-colors.webp" width="2560" height="3760" alt="Font & Colors" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-08-design-principle"><img src="img/08-design-principle.webp" width="2560" height="643" alt="Design Principle" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-09-logo"><img src="img/09-logo.webp" width="2560" height="1196" alt="Logo" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-10-ui-kit"><img src="img/10-ui-kit.webp" width="2560" height="1440" alt="UI KIT" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-11-moodboard"><img src="img/11-moodboard.webp" width="2560" height="1440" alt="Moodboard" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-12-to-be-screens"><img src="img/12-to-be-screens.webp" width="2560" height="6809" alt="To-be 실제 화면" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-13-to-be"><img src="img/13-to-be.webp" width="2560" height="643" alt="To-be" loading="lazy" decoding="async"></section>
+  <section class="sec" id="s-14-end"><img src="img/14-end.webp" width="2560" height="1440" alt="Fruits Family" loading="lazy" decoding="async"></section>
+<script>
+{
+  const secs=[...document.querySelectorAll('.sec:not(.cover)')];
+  secs.forEach(s=>s.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -12% 0px'});
+  secs.forEach(s=>io.observe(s));
+  const cv=document.querySelector('.cover img');
+  const onScroll=()=>{ const y=Math.min(scrollY,innerHeight); cv.style.transform=`translate3d(0,${y*.35}px,0) scale(${1.06-y/innerHeight*.06})`; };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+}
+</script>
 </body>
 </html>
